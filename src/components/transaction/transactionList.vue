@@ -163,7 +163,7 @@ import LabelSelect from '@/components/ui/LabelSelect.vue';
 import LabelChips from '@/components/ui/LabelChips.vue';
 import transactionService from '@/services/transaction.service';
 import { getDefaultDateRange, isDefaultDateRange } from '@/composables/dateRangePresets';
-import { formatMoney, formatDayHeading, txTone, txIcon, txSign } from '@/utils/format';
+import { formatMoney, formatDayHeading, txTone, txIcon, txSign, toStartOfDayISO, toEndOfDayISO } from '@/utils/format';
 import { confirmDelete } from '@/utils/confirm';
 
 // Filters passed in the URL (e.g. "View transactions" on a budget):
@@ -317,8 +317,8 @@ export default {
         PageSize: this.pageSize,
         SortColumn: '',
         SortDirection: 'Descending',
-        StartTime: start ? moment(start).startOf('day').toISOString() : null,
-        EndTime: end ? moment(end).endOf('day').toISOString() : null,
+        StartTime: toStartOfDayISO(start),
+        EndTime: toEndOfDayISO(end),
         Name: f.name || null,
         Description: f.description || null,
         Amount: f.amount !== '' && f.amount !== null ? f.amount : null,

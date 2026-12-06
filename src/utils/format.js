@@ -111,12 +111,16 @@ export function softColor(hex, alpha = '1f') {
     return hex + alpha;
 }
 
+// API tarihleri Türkiye yerel saatiyle (offset'siz) bekler. toISOString() UTC'ye çevirdiği için
+// "bu ay" 30 Kasım 21:00Z'de başlıyordu; bu yüzden takvim günü offset'siz yerel saatle gönderilir.
+const LOCAL_DATETIME = 'YYYY-MM-DDTHH:mm:ss';
+
 export function toStartOfDayISO(date) {
-    return date ? moment(date).startOf('day').toISOString() : null;
+    return date ? moment(date).startOf('day').format(LOCAL_DATETIME) : null;
 }
 
 export function toEndOfDayISO(date) {
-    return date ? moment(date).endOf('day').toISOString() : null;
+    return date ? moment(date).endOf('day').format(LOCAL_DATETIME) : null;
 }
 
 export function frequencyOptions(t) {
