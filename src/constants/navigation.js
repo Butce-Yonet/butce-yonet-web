@@ -8,6 +8,7 @@ export const navItems = [
   { name: 'subscriptions', path: '/subscriptions', title: 'menu.bills', icon: 'file-text' },
   { name: 'budgets', path: '/budgets', title: 'menu.budgets', icon: 'sliders' },
   { name: 'goals', path: '/goals', title: 'menu.goals', icon: 'target' },
+  { name: 'financial-health', path: '/financial-health', title: 'menu.financialHealth', icon: 'activity' },
   { name: 'labels', path: '/labels', title: 'menu.labels', icon: 'tag' },
 ];
 

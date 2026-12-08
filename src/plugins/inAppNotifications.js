@@ -35,6 +35,8 @@ export function isBudgetNotification(payload = {}) {
 // In-app link for typed notifications (all FCM data values are strings).
 function linkFromData(d) {
     if (BUDGET_NOTIFICATION_TYPES.includes(d.type) && /^\d+$/.test(d.budgetId || '')) return `/budgets/${d.budgetId}`;
+    if (d.type === 'YearInReviewReady' && /^\d{4}$/.test(d.year || '')) return `/wrapped/${d.year}?source=push`;
+    if (d.type === 'FinancialHealthScoreReady' && /^\d{4}-\d{2}$/.test(d.period || '')) return `/financial-health?period=${d.period}`;
     return null;
 }
 

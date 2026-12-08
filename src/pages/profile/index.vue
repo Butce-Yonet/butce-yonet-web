@@ -20,7 +20,8 @@
 
     <profile-general v-if="tab === 'general'" />
     <profile-password v-else-if="tab === 'password'" />
-    <profile-notifications v-else />
+    <profile-notifications v-else-if="tab === 'notifications'" />
+    <profile-data v-else />
   </div>
 </template>
 
@@ -28,16 +29,18 @@
 import ProfileGeneral from '@/components/profile/ProfileGeneral.vue';
 import ProfilePassword from '@/components/profile/ProfilePassword.vue';
 import ProfileNotifications from '@/components/profile/ProfileNotifications.vue';
+import ProfileData from '@/components/profile/ProfileData.vue';
 
 const TABS = [
   { key: 'general', label: 'profile.tabs.general', short: 'profile.tabs.short.general', icon: 'user' },
   { key: 'password', label: 'profile.tabs.password', short: 'profile.tabs.short.password', icon: 'lock' },
   { key: 'notifications', label: 'profile.tabs.notifications', short: 'profile.tabs.short.notifications', icon: 'bell' },
+  { key: 'data', label: 'profile.tabs.data', short: 'profile.tabs.short.data', icon: 'database' },
 ];
 
 export default {
   name: 'ProfilePage',
-  components: { ProfileGeneral, ProfilePassword, ProfileNotifications },
+  components: { ProfileGeneral, ProfilePassword, ProfileNotifications, ProfileData },
   data() {
     return { tabs: TABS };
   },

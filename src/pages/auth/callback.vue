@@ -16,7 +16,7 @@ export default {
     authService.getCurrentUser().then((user) => {
       this.$store.dispatch('user/setCurrentUser', user);
       this.applyLanguageFromUrl();
-      this.$router.push({ path: '/' });
+      this.$router.push(authService.consumePostLoginRedirect());
     }).catch((error) => {
       console.error('Error fetching current user:', error);
       this.$router.push({ path: '/auth/failed' });

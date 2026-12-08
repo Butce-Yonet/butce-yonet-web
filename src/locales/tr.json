@@ -11,7 +11,8 @@
     "main": "Ana menü",
     "more": "Daha Fazla",
     "profile": "Profil",
-    "budgets": "Bütçeler"
+    "budgets": "Bütçeler",
+    "financialHealth": "Finansal Sağlık"
   },
   "header": {
     "newTransaction": "Yeni İşlem",
@@ -170,6 +171,9 @@
         "transactionDate": "İşlem Tarihi",
         "labels": "Etiketler"
       }
+    },
+    "filters": {
+      "onlyUnlabeled": "Etiketsiz işlemler"
     }
   },
   "recurringTransactionList": {
@@ -590,8 +594,10 @@
       "short": {
         "general": "Genel",
         "password": "Şifre",
-        "notifications": "Bildirimler"
-      }
+        "notifications": "Bildirimler",
+        "data": "Veri"
+      },
+      "data": "Veri"
     },
     "general": {
       "name": "Ad",
@@ -655,6 +661,21 @@
         "deniedBadge": "Engelli",
         "enabledToast": "Tarayıcı bildirimleri açıldı.",
         "error": "Bildirim izni alınamadı, lütfen tekrar deneyin."
+      }
+    },
+    "data": {
+      "title": "Veri",
+      "subtitle": "Bütçe ve rapor rakamlarının işlemlerinle tutarlılığı",
+      "recalculate": {
+        "title": "Raporlarımı yeniden hesapla",
+        "desc": "Bütçe veya rapor rakamların işlem listenle uyuşmuyorsa raporlarını işlemlerinden yeniden hesaplayabilirsin. Günde bir kez kullanılabilir.",
+        "button": "Yeniden hesapla",
+        "consistent": "Raporların işlemlerinle tutarlı, düzeltilecek bir şey bulunmadı.",
+        "repaired": "Raporlarında {n} düzeltme yapıldı.",
+        "limitExceeded": "Raporlarında beklenenden fazla fark bulundu. Ekibimiz inceleyecek.",
+        "cooldown": "Raporların yakın zamanda yeniden hesaplandı. Yarın tekrar deneyebilirsin.",
+        "inFlight": "Son işlemlerin henüz işleniyor. Birkaç dakika sonra tekrar dene.",
+        "error": "Raporlar yeniden hesaplanamadı. Lütfen tekrar dene."
       }
     }
   },
@@ -750,6 +771,325 @@
       "validation": "Girilen bilgiler geçersiz. Lütfen kontrol edip tekrar dene.",
       "network": "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.",
       "generic": "Bir hata oluştu. Lütfen tekrar dene."
+    }
+  },
+  "wrapped": {
+    "menuTitle": "Yıllık özet",
+    "menuItem": "{year} özetim",
+    "ariaLabel": "{year} yıllık özet",
+    "ariaRole": "hikaye",
+    "backHome": "Ana sayfaya dön",
+    "replay": "Baştan izle",
+    "prev": "Önceki kart",
+    "next": "Sonraki kart",
+    "days": "{n} gün",
+    "summary": {
+      "eyebrow": "{year} özeti",
+      "title": "Yılın bilançosu",
+      "savingsRate": "Birikim oranı",
+      "income": "Gelir",
+      "expense": "Gider",
+      "net": "Net",
+      "otherCurrencies": "Diğer para birimlerindeki giderler: {list}"
+    },
+    "topLabel": {
+      "eyebrow": "En çok harcadığın kategori",
+      "body": "{label}, harcamalarının {share} payını aldı."
+    },
+    "topLabels": {
+      "eyebrow": "Kategoriler",
+      "title": "Paran en çok buralara gitti"
+    },
+    "peakMonth": {
+      "eyebrow": "En yoğun ayın",
+      "body": "Bu ay cüzdanın epey yoruldu."
+    },
+    "lowestMonth": {
+      "eyebrow": "En sakin ayın",
+      "body": "Harcamaların bu ay en düşük seviyedeydi."
+    },
+    "biggestExpense": {
+      "eyebrow": "Yılın en büyük harcaması"
+    },
+    "favoritePlace": {
+      "eyebrow": "En sık uğradığın yer",
+      "body": "Yıl boyunca {count} kez kaydettin."
+    },
+    "spendingHabit": {
+      "eyebrow": "En çok harcadığın gün",
+      "body": "Harcamalarının {share} kadarı bu güne denk geldi."
+    },
+    "consistency": {
+      "eyebrow": "İstikrar",
+      "title": "Bütçeni takipte kaldın",
+      "transactionCount": "İşlem",
+      "activeDays": "Aktif gün",
+      "longestStreak": "En uzun seri"
+    },
+    "goals": {
+      "eyebrow": "Hedefler",
+      "body": "Tamamlanan hedef sayısı",
+      "saved": "Toplam birikim: {amount}"
+    },
+    "budgetDiscipline": {
+      "eyebrow": "Bütçe disiplini",
+      "body": "Limit içinde kalınan ay sayısı"
+    },
+    "subscriptions": {
+      "eyebrow": "Abonelikler",
+      "body": "{count} aboneliğinin yıllık maliyeti"
+    },
+    "persona": {
+      "eyebrow": "{year} yılındaki finansal kişiliğin"
+    },
+    "personas": {
+      "SAVER": {
+        "title": "Birikim Ustası",
+        "body": "Gelirinin önemli bir kısmını kenara koymayı başardın."
+      },
+      "GOAL_HUNTER": {
+        "title": "Hedef Avcısı",
+        "body": "Koyduğun hedeflerin peşini bırakmadın ve onlara ulaştın."
+      },
+      "DISCIPLINED": {
+        "title": "Disiplin Abidesi",
+        "body": "Harcamalarını haftalarca aksatmadan takip ettin."
+      },
+      "FOODIE": {
+        "title": "Gurme",
+        "body": "Lezzetli anlara yatırım yapmaktan hiç çekinmedin."
+      },
+      "TRAVELER": {
+        "title": "Gezgin",
+        "body": "Bütçen yeni yerler görmene yol açtı."
+      },
+      "BUDGET_KEEPER": {
+        "title": "Bütçe Bekçisi",
+        "body": "Koyduğun limitlerin içinde kalmayı alışkanlık haline getirdin."
+      },
+      "BALANCED": {
+        "title": "Dengeli Oyuncu",
+        "body": "Harcamaların ve birikimlerin arasında dengeyi korudun."
+      }
+    },
+    "share": {
+      "cta": "Paylaş",
+      "title": "Özetini paylaş",
+      "previewAlt": "Paylaşım görseli önizlemesi",
+      "showAmounts": "Tutarları göster",
+      "showAmountsHint": "Kapalıyken görselde sadece oranlar ve sayılar yer alır.",
+      "shareImage": "Görseli paylaş",
+      "downloadImage": "Görseli indir",
+      "shareLink": "Linki paylaş",
+      "linkHint": "Link sayfasında tutarlar ve harcama isimleri görünmez.",
+      "error": "Paylaşım sırasında bir sorun oluştu.",
+      "linkCopied": "Link panoya kopyalandı.",
+      "imageHeading": "{year} özetim",
+      "imageFooter": "butceyonet.com",
+      "topCategoryShare": "En büyük kategori",
+      "goalsCompleted": "Tamamlanan hedef"
+    },
+    "error": {
+      "title": "Özet yüklenemedi",
+      "body": "Bağlantını kontrol edip tekrar dene.",
+      "retry": "Tekrar dene"
+    },
+    "notReady": {
+      "title": "{year} özetin hazırlanıyor",
+      "body": "Özetin kısa süre içinde hazır olacak. Hazır olduğunda sana haber vereceğiz."
+    },
+    "notEligible": {
+      "title": "{next} özetin için şimdiden başla",
+      "body": "{year} yılında özet çıkarmak için yeterli işlem yoktu. Harcamalarını düzenli kaydedersen gelecek yıl seni bir özet bekliyor.",
+      "cta": "İşlem ekle"
+    },
+    "banner": {
+      "title": "{year} özetin hazır",
+      "compactTitle": "{year} özetini tekrar izle",
+      "body": "Paranın nereye gittiğini ve finansal kişiliğini gör."
+    },
+    "shared": {
+      "pageTitle": "Yıllık özet",
+      "eyebrow": "{year} finansal kişiliği",
+      "notFoundTitle": "Bu özet bulunamadı",
+      "notFoundBody": "Link hatalı ya da paylaşım kaldırılmış olabilir.",
+      "cta": "Kendi özetini gör",
+      "categoryMix": "Harcamaların kategorilere dağılımı"
+    }
+  },
+  "financialHealth": {
+    "title": "Finansal sağlık",
+    "cardTitle": "Finansal sağlık · {month}",
+    "pageTitle": "{period} finansal sağlık skorun",
+    "details": "Detaylar",
+    "firstScore": "İlk skorun",
+    "unchanged": "değişmedi",
+    "topMoverUp": "En çok {component} iyileşti.",
+    "topMoverDown": "En çok {component} geriledi.",
+    "insufficient": "Bu ay skorun için yeterli veri yok.",
+    "historyTitle": "Skor geçmişi",
+    "historySingle": "Gelecek ay trendini görmeye başlayacaksın.",
+    "componentsTitle": "Skorunu oluşturanlar",
+    "actionsTitle": "Skorunu artırmak için",
+    "notCalculated": "Hesaplanmadı",
+    "monthSelect": "Ay seç",
+    "loadError": "Finansal sağlık skorun yüklenemedi.",
+    "retry": "Tekrar dene",
+    "notAvailable": {
+      "title": "Henüz skorun yok",
+      "text": "Finansal sağlık skorun her ayın başında, biten ay için hesaplanır. İlk skorun gelecek ayın 1'inde hazır olacak."
+    },
+    "footnote": "Skorun {currency} işlemlerine göre hesaplanır. Etiketsiz işlemler gelir-gider toplamlarına dahil değildir.",
+    "howTitle": "Nasıl hesaplanıyor?",
+    "howText": "Skorun beş parçadan oluşur: birikim oranı, bütçe uyumu, birikim yastığı, nakit akışı ve takip düzeni. Her ayın başında, biten ay için hesaplanır. Verisi olmayan bir parça (örneğin hiç bütçen yoksa bütçe uyumu) skorunu düşürmez, hesaba katılmaz. Skor yalnızca {currency} işlemlerine bakar.",
+    "bands": {
+      "AT_RISK": "Dikkat",
+      "DEVELOPING": "Gelişiyor",
+      "GOOD": "İyi",
+      "EXCELLENT": "Çok iyi"
+    },
+    "components": {
+      "SAVINGS_RATE": {
+        "name": "Birikim oranı",
+        "nameInSentence": "birikim oranın",
+        "text": "Son 3 ayda birikim oranın: {rate} (hedef %20).",
+        "negative": "Son 3 ayda gelirinden fazla harcadın.",
+        "unavailable": "Son 3 ayda gelir girmedin."
+      },
+      "BUDGET_ADHERENCE": {
+        "name": "Bütçe uyumu",
+        "nameInSentence": "bütçe uyumun",
+        "text": "{count} bütçenden {within} tanesinde limit içinde kaldın.",
+        "unavailable": "Henüz bütçen yok."
+      },
+      "SAVINGS_CUSHION": {
+        "name": "Birikim yastığı",
+        "nameInSentence": "birikim yastığın",
+        "text": "Birikimlerin {months} aylık giderini karşılıyor. Hedef: 6 ay.",
+        "unavailable": "Son 3 ayda gider girmedin."
+      },
+      "CASH_FLOW": {
+        "name": "Nakit akışı",
+        "nameInSentence": "nakit akışın",
+        "text": "Son 3 ayın {count} tanesini artıda kapattın.",
+        "unavailable": "Son 3 ayda gelir girmedin."
+      },
+      "TRACKING": {
+        "name": "Takip düzeni",
+        "nameInSentence": "takip düzenin",
+        "text": "{days} gün işlem girdin; giderlerinin {labeled} kadarı etiketli.",
+        "unavailable": ""
+      }
+    },
+    "actions": {
+      "ADD_INCOME": {
+        "text": "Gelirlerini de girersen skorun daha doğru hesaplanır.",
+        "button": "Gelir ekle"
+      },
+      "BUDGET_EXCEEDED": {
+        "text": "Geçen ay {count} bütçen aşıldı.",
+        "button": "Bütçelere git"
+      },
+      "LABEL_TRANSACTIONS": {
+        "text": "{count} giderin etiketsiz; bunlar toplamlarına dahil değil.",
+        "button": "Etiketsizleri gör"
+      },
+      "BUILD_CUSHION": {
+        "text": "3 aylık giderin kadar ({targetAmount}) birikim yastığı hedefle.",
+        "button": "Hedef oluştur",
+        "goalName": "Birikim yastığı"
+      },
+      "CREATE_BUDGET": {
+        "text": "Bir aylık bütçe oluşturarak harcamalarını kontrol et.",
+        "button": "Bütçe oluştur"
+      },
+      "NEGATIVE_MONTHS": {
+        "text": "Son 3 ayın {count} tanesini ekside kapattın.",
+        "button": "Raporlara git"
+      },
+      "TRACK_MORE": {
+        "text": "Geçen ay {activeDays} gün işlem girdin; düzenli girmek skorunu doğru tutar.",
+        "button": "İşlem ekle"
+      }
+    }
+  },
+  "spendingChange": {
+    "cardTitle": "Bu ay ne değişti?",
+    "details": "Detaylar",
+    "periodSelect": "Dönem",
+    "compareSelect": "Karşılaştırma",
+    "thisPeriod": "bu dönem",
+    "compare": {
+      "previousPeriod": "Geçen ayla",
+      "samePeriodLastYear": "Geçen yılın aynı ayıyla",
+      "threeMonthAverage": "Son 3 ay ortalamasıyla"
+    },
+    "averageHint": "Son 3 ayın tamamında kaydın yoksa ortalama düşük çıkar.",
+    "threeMonthAverageShort": "Son 3 ay ort.",
+    "context": {
+      "partial": {
+        "previousPeriod": "{current}, geçen ayın aynı günleriyle karşılaştırıldı",
+        "samePeriodLastYear": "{current}, geçen yılın aynı günleriyle karşılaştırıldı",
+        "threeMonthAverage": "{current}, son 3 ayın aynı günlerinin ortalamasıyla karşılaştırıldı"
+      },
+      "full": {
+        "previousPeriod": "{current}, {comparison} ile karşılaştırıldı",
+        "samePeriodLastYear": "{current}, {comparison} ile karşılaştırıldı",
+        "threeMonthAverage": "{current}, son 3 ayın ortalamasıyla karşılaştırıldı"
+      }
+    },
+    "headline": {
+      "more": "{amount} fazla harcadın",
+      "less": "{amount} az harcadın",
+      "same": "Aynı tutarda harcadın",
+      "empty": "Bu dönemlerde karşılaştırılacak harcama yok.",
+      "noPrevious": "Karşılaştırılan dönemde harcama kaydın yok; bu dönemde {amount} harcadın."
+    },
+    "chartTitle": "Farkın dağılımı",
+    "listTitle": "Etiketlere göre",
+    "otherLabels": "Diğer {n} etiket",
+    "multiLabel": "Çok etiketli işlemler",
+    "multiLabelShort": "Birden fazla etiketi olan işlemlerin düzeltmesi",
+    "multiLabelInfo": "Bazı işlemlerinin birden fazla etiketi var. Bu işlemler her etiketinde ayrı ayrı göründüğü için etiket farklarının toplamı toplam farktan biraz sapar. Bu satır o farkı kapatır.",
+    "deleted": "(silinmiş)",
+    "badge": {
+      "new": "Yeni",
+      "gone": "Bu dönem yok"
+    },
+    "showDrivers": "En büyük harcamaları göster",
+    "driversTitle": "En büyük harcamalar",
+    "income": "Gelir",
+    "net": "Net",
+    "unchanged": "değişmedi",
+    "partialNetHint": "Gelirler genelde ay başında girildiği için ay ortasında net karşılaştırması yanıltıcı olabilir.",
+    "unlabeled": "{n} etiketsiz giderin bu analize dahil değil.",
+    "labelThem": "Etiketle",
+    "loadError": "Fark analizi yüklenemedi.",
+    "retry": "Tekrar dene",
+    "card": {
+      "more": {
+        "previousPeriod": "Geçen ayın aynı günlerine göre {amount} fazla harcadın",
+        "samePeriodLastYear": "Geçen yılın aynı günlerine göre {amount} fazla harcadın",
+        "threeMonthAverage": "Son 3 ay ortalamasına göre {amount} fazla harcadın"
+      },
+      "less": {
+        "previousPeriod": "Geçen ayın aynı günlerine göre {amount} az harcadın",
+        "samePeriodLastYear": "Geçen yılın aynı günlerine göre {amount} az harcadın",
+        "threeMonthAverage": "Son 3 ay ortalamasına göre {amount} az harcadın"
+      },
+      "same": {
+        "previousPeriod": "Geçen ayın aynı günleriyle aynı tutarda harcadın",
+        "samePeriodLastYear": "Geçen yılın aynı günleriyle aynı tutarda harcadın",
+        "threeMonthAverage": "Son 3 ay ortalamasıyla aynı tutarda harcadın"
+      },
+      "noPrevious": "Geçen ayın aynı günlerinde harcama kaydın yok; bu ay {amount} harcadın.",
+      "topIncrease": "En çok artan:"
+    }
+  },
+  "reportsPage": {
+    "tabs": {
+      "overview": "Genel bakış",
+      "change": "Ne değişti?"
     }
   }
 }

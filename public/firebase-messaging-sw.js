@@ -17,10 +17,16 @@ firebase.initializeApp({
 });
 
 const BUDGET_TYPES = ['BudgetThresholdReached', 'BudgetExceeded'];
+const WRAPPED_TYPE = 'YearInReviewReady';
+const HEALTH_TYPE = 'FinancialHealthScoreReady';
+// Tıklaması uygulama içi bir sayfaya yönlenen bildirim tipleri.
+const LINKED_TYPES = BUDGET_TYPES.concat([WRAPPED_TYPE, HEALTH_TYPE]);
 
-// Bütçe bildirimleri tıklanınca ilgili bütçenin detay sayfasına gider.
+// Bütçe bildirimleri ilgili bütçenin detayına, yıllık özet bildirimi Wrapped ekranına gider.
 function linkFromData(data) {
   if (data && BUDGET_TYPES.includes(data.type) && /^\d+$/.test(data.budgetId || '')) return '/budgets/' + data.budgetId;
+  if (data && data.type === WRAPPED_TYPE && /^\d{4}$/.test(data.year || '')) return '/wrapped/' + data.year + '?source=push';
+  if (data && data.type === HEALTH_TYPE && /^\d{4}-\d{2}$/.test(data.period || '')) return '/financial-health?period=' + data.period;
   return (data && data.link) || null;
 }
 
@@ -33,12 +39,12 @@ function openLink(link) {
 }
 
 // FCM'in kendi gösterdiği ("notification" alanlı) bildirimlerde veri FCM_MSG altındadır ve tıklamayı
-// Firebase'in dinleyicisi yakalayıp yayılımı durdurur. Bütçe bildirimleri için bu dinleyici
-// Firebase'den ÖNCE kaydedilir ki tıklama bütçe detayına gitsin.
+// Firebase'in dinleyicisi yakalayıp yayılımı durdurur. Bütçe ve yıllık özet bildirimleri için bu dinleyici
+// Firebase'den ÖNCE kaydedilir ki tıklama ilgili sayfaya gitsin.
 self.addEventListener('notificationclick', (event) => {
   const fcmMsg = event.notification.data && event.notification.data.FCM_MSG;
   const data = fcmMsg && fcmMsg.data;
-  if (event.action || !data || !BUDGET_TYPES.includes(data.type)) return;
+  if (event.action || !data || !LINKED_TYPES.includes(data.type)) return;
   const link = linkFromData(data);
   if (!link) return;
 

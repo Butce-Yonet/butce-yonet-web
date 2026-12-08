@@ -1,5 +1,21 @@
 <template>
   <div class="page">
+    <div class="page-head">
+      <div class="segmented">
+        <button type="button" :class="{ active: tab === 'overview' }" @click="setTab('overview')">
+          <vue-feather type="pie-chart" size="15"></vue-feather>
+          {{ $t('reportsPage.tabs.overview') }}
+        </button>
+        <button type="button" :class="{ active: tab === 'change' }" @click="setTab('change')">
+          <vue-feather type="bar-chart-2" size="15"></vue-feather>
+          {{ $t('reportsPage.tabs.change') }}
+        </button>
+      </div>
+    </div>
+
+    <spending-change-report v-if="tab === 'change'" />
+
+    <template v-else>
     <div class="filter-bar">
       <period-picker v-model="range" />
       <div class="cur-filter">
@@ -15,6 +31,7 @@
         <detailed-report :range="range" :currency-id="currencyId" />
       </div>
     </div>
+    </template>
   </div>
 </template>
 
@@ -24,13 +41,25 @@ import CurrencySelect from '@/components/ui/CurrencySelect.vue';
 import PeriodSummaryReport from '@/components/reports/periodSummaryReport.vue';
 import CategorySpendingReport from '@/components/reports/categorySpendingReport.vue';
 import DetailedReport from '@/components/reports/detailedReport.vue';
+import SpendingChangeReport from '@/components/reports/spendingChange/SpendingChangeReport.vue';
 import { getDefaultDateRange } from '@/composables/dateRangePresets';
 
 export default {
   name: 'ReportsPage',
-  components: { PeriodPicker, CurrencySelect, PeriodSummaryReport, CategorySpendingReport, DetailedReport },
+  components: { PeriodPicker, CurrencySelect, PeriodSummaryReport, CategorySpendingReport, DetailedReport, SpendingChangeReport },
   data() {
     return { range: getDefaultDateRange(), currencyId: null };
+  },
+  computed: {
+    // "Ne değişti?" sekmesi: ?tab=change (parametreleri de URL'de: period, compareTo, currencyId).
+    tab() {
+      return this.$route.query.tab === 'change' ? 'change' : 'overview';
+    },
+  },
+  methods: {
+    setTab(tab) {
+      this.$router.replace({ query: tab === 'change' ? { tab } : {} });
+    },
   },
 };
 </script>

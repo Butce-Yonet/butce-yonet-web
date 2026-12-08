@@ -10,6 +10,19 @@ class AuthService {
         return auth_token != null;
     }
 
+    // Girişten sonra dönülecek uygulama içi yol. Sadece "/" ile başlayan yerel yollar kabul edilir (open redirect yok).
+    setPostLoginRedirect(path) {
+        if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && !path.startsWith('/auth')) {
+            window.sessionStorage.setItem('post_login_redirect', path);
+        }
+    }
+
+    consumePostLoginRedirect() {
+        const path = window.sessionStorage.getItem('post_login_redirect');
+        window.sessionStorage.removeItem('post_login_redirect');
+        return path && path.startsWith('/') && !path.startsWith('//') ? path : '/';
+    }
+
     redirectToLogin() {
         window.location.href = authServerUrl + '/connect/authorize?redirect_uri=' + encodeURIComponent(authServerRedirectUrl);
     }

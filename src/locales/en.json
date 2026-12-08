@@ -11,7 +11,8 @@
     "main": "Main menu",
     "more": "More",
     "profile": "Profile",
-    "budgets": "Budgets"
+    "budgets": "Budgets",
+    "financialHealth": "Financial Health"
   },
   "header": {
     "newTransaction": "New Transaction",
@@ -170,6 +171,9 @@
         "transactionDate": "Transaction Date",
         "labels": "Labels"
       }
+    },
+    "filters": {
+      "onlyUnlabeled": "Unlabeled only"
     }
   },
   "recurringTransactionList": {
@@ -590,8 +594,10 @@
       "short": {
         "general": "General",
         "password": "Password",
-        "notifications": "Notifications"
-      }
+        "notifications": "Notifications",
+        "data": "Data"
+      },
+      "data": "Data"
     },
     "general": {
       "name": "First name",
@@ -655,6 +661,21 @@
         "deniedBadge": "Blocked",
         "enabledToast": "Browser notifications enabled.",
         "error": "Could not get notification permission, please try again."
+      }
+    },
+    "data": {
+      "title": "Data",
+      "subtitle": "Keep your budget and report figures in line with your transactions",
+      "recalculate": {
+        "title": "Recalculate my reports",
+        "desc": "If your budget or report figures don't match your transaction list, you can recalculate your reports from your transactions. Available once a day.",
+        "button": "Recalculate",
+        "consistent": "Your reports match your transactions. Nothing needed fixing.",
+        "repaired": "{n} corrections were made to your reports.",
+        "limitExceeded": "We found more differences than expected in your reports. Our team will look into it.",
+        "cooldown": "Your reports were recalculated recently. You can try again tomorrow.",
+        "inFlight": "Your latest transactions are still being processed. Try again in a few minutes.",
+        "error": "Your reports couldn't be recalculated. Please try again."
       }
     }
   },
@@ -750,6 +771,325 @@
       "validation": "Some of the details are invalid. Please check and try again.",
       "network": "Couldn't reach the server. Check your internet connection.",
       "generic": "Something went wrong. Please try again."
+    }
+  },
+  "wrapped": {
+    "menuTitle": "Year in review",
+    "menuItem": "My {year} recap",
+    "ariaLabel": "{year} year in review",
+    "ariaRole": "story",
+    "backHome": "Back to home",
+    "replay": "Watch again",
+    "prev": "Previous card",
+    "next": "Next card",
+    "days": "{n} days",
+    "summary": {
+      "eyebrow": "{year} recap",
+      "title": "Your year in numbers",
+      "savingsRate": "Savings rate",
+      "income": "Income",
+      "expense": "Expense",
+      "net": "Net",
+      "otherCurrencies": "Expenses in other currencies: {list}"
+    },
+    "topLabel": {
+      "eyebrow": "Your top category",
+      "body": "{label} took {share} of your spending."
+    },
+    "topLabels": {
+      "eyebrow": "Categories",
+      "title": "Where your money went"
+    },
+    "peakMonth": {
+      "eyebrow": "Your busiest month",
+      "body": "Your wallet worked hard this month."
+    },
+    "lowestMonth": {
+      "eyebrow": "Your calmest month",
+      "body": "Your spending was at its lowest this month."
+    },
+    "biggestExpense": {
+      "eyebrow": "Biggest expense of the year"
+    },
+    "favoritePlace": {
+      "eyebrow": "Your go-to place",
+      "body": "You logged it {count} times this year."
+    },
+    "spendingHabit": {
+      "eyebrow": "Your biggest spending day",
+      "body": "{share} of your spending fell on this day."
+    },
+    "consistency": {
+      "eyebrow": "Consistency",
+      "title": "You stayed on top of your budget",
+      "transactionCount": "Transactions",
+      "activeDays": "Active days",
+      "longestStreak": "Longest streak"
+    },
+    "goals": {
+      "eyebrow": "Goals",
+      "body": "Goals completed",
+      "saved": "Total saved: {amount}"
+    },
+    "budgetDiscipline": {
+      "eyebrow": "Budget discipline",
+      "body": "Months within your limits"
+    },
+    "subscriptions": {
+      "eyebrow": "Subscriptions",
+      "body": "Yearly cost of your {count} subscriptions"
+    },
+    "persona": {
+      "eyebrow": "Your {year} financial persona"
+    },
+    "personas": {
+      "SAVER": {
+        "title": "The Saver",
+        "body": "You managed to put a good share of your income aside."
+      },
+      "GOAL_HUNTER": {
+        "title": "Goal Hunter",
+        "body": "You chased your goals and reached them."
+      },
+      "DISCIPLINED": {
+        "title": "The Disciplined",
+        "body": "You tracked your spending for weeks without a break."
+      },
+      "FOODIE": {
+        "title": "The Foodie",
+        "body": "You never held back on investing in tasty moments."
+      },
+      "TRAVELER": {
+        "title": "The Traveler",
+        "body": "Your budget took you to new places."
+      },
+      "BUDGET_KEEPER": {
+        "title": "Budget Keeper",
+        "body": "Staying within your limits became a habit."
+      },
+      "BALANCED": {
+        "title": "The Balanced",
+        "body": "You kept a healthy balance between spending and saving."
+      }
+    },
+    "share": {
+      "cta": "Share",
+      "title": "Share your recap",
+      "previewAlt": "Share image preview",
+      "showAmounts": "Show amounts",
+      "showAmountsHint": "When off, the image only shows ratios and counts.",
+      "shareImage": "Share image",
+      "downloadImage": "Download image",
+      "shareLink": "Share link",
+      "linkHint": "Amounts and expense names are never shown on the link page.",
+      "error": "Something went wrong while sharing.",
+      "linkCopied": "Link copied to clipboard.",
+      "imageHeading": "My {year} recap",
+      "imageFooter": "butceyonet.com",
+      "topCategoryShare": "Top category",
+      "goalsCompleted": "Goals completed"
+    },
+    "error": {
+      "title": "Couldn't load your recap",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "notReady": {
+      "title": "Your {year} recap is being prepared",
+      "body": "It will be ready soon. We'll let you know when it is."
+    },
+    "notEligible": {
+      "title": "Start your {next} recap today",
+      "body": "There weren't enough transactions in {year} for a recap. Keep logging your spending and a recap will be waiting for you next year.",
+      "cta": "Add transaction"
+    },
+    "banner": {
+      "title": "Your {year} recap is ready",
+      "compactTitle": "Watch your {year} recap again",
+      "body": "See where your money went and discover your financial persona."
+    },
+    "shared": {
+      "pageTitle": "Year in review",
+      "eyebrow": "{year} financial persona",
+      "notFoundTitle": "Recap not found",
+      "notFoundBody": "The link may be wrong or the share was removed.",
+      "cta": "See your own recap",
+      "categoryMix": "Spending mix by category"
+    }
+  },
+  "financialHealth": {
+    "title": "Financial health",
+    "cardTitle": "Financial health · {month}",
+    "pageTitle": "Your {period} financial health score",
+    "details": "Details",
+    "firstScore": "Your first score",
+    "unchanged": "no change",
+    "topMoverUp": "Your {component} improved the most.",
+    "topMoverDown": "Your {component} dropped the most.",
+    "insufficient": "There isn't enough data for a score this month.",
+    "historyTitle": "Score history",
+    "historySingle": "You'll start seeing your trend next month.",
+    "componentsTitle": "What makes up your score",
+    "actionsTitle": "To improve your score",
+    "notCalculated": "Not calculated",
+    "monthSelect": "Select month",
+    "loadError": "Your financial health score couldn't be loaded.",
+    "retry": "Try again",
+    "notAvailable": {
+      "title": "No score yet",
+      "text": "Your financial health score is calculated at the start of each month for the month that ended. Your first score will be ready on the 1st of next month."
+    },
+    "footnote": "Your score is based on your {currency} transactions. Unlabeled transactions are not included in income and expense totals.",
+    "howTitle": "How is it calculated?",
+    "howText": "Your score has five parts: savings rate, budget adherence, savings cushion, cash flow and tracking habit. It's calculated at the start of each month for the month that ended. A part with no data (for example budget adherence if you have no budgets) doesn't lower your score; it's left out. The score only looks at your {currency} transactions.",
+    "bands": {
+      "AT_RISK": "At risk",
+      "DEVELOPING": "Developing",
+      "GOOD": "Good",
+      "EXCELLENT": "Excellent"
+    },
+    "components": {
+      "SAVINGS_RATE": {
+        "name": "Savings rate",
+        "nameInSentence": "savings rate",
+        "text": "Your savings rate over the last 3 months: {rate} (target 20%).",
+        "negative": "You spent more than your income over the last 3 months.",
+        "unavailable": "You haven't entered any income in the last 3 months."
+      },
+      "BUDGET_ADHERENCE": {
+        "name": "Budget adherence",
+        "nameInSentence": "budget adherence",
+        "text": "You stayed within the limit in {within} of your {count} budgets.",
+        "unavailable": "You don't have any budgets yet."
+      },
+      "SAVINGS_CUSHION": {
+        "name": "Savings cushion",
+        "nameInSentence": "savings cushion",
+        "text": "Your savings cover {months} months of expenses. Target: 6 months.",
+        "unavailable": "You haven't entered any expenses in the last 3 months."
+      },
+      "CASH_FLOW": {
+        "name": "Cash flow",
+        "nameInSentence": "cash flow",
+        "text": "You ended {count} of the last 3 months in the positive.",
+        "unavailable": "You haven't entered any income in the last 3 months."
+      },
+      "TRACKING": {
+        "name": "Tracking habit",
+        "nameInSentence": "tracking habit",
+        "text": "You entered transactions on {days} days; {labeled} of your expenses are labeled.",
+        "unavailable": ""
+      }
+    },
+    "actions": {
+      "ADD_INCOME": {
+        "text": "Enter your income too for a more accurate score.",
+        "button": "Add income"
+      },
+      "BUDGET_EXCEEDED": {
+        "text": "{count} of your budgets were exceeded last month.",
+        "button": "Go to budgets"
+      },
+      "LABEL_TRANSACTIONS": {
+        "text": "{count} of your expenses are unlabeled and aren't included in your totals.",
+        "button": "See unlabeled"
+      },
+      "BUILD_CUSHION": {
+        "text": "Aim for a savings cushion of 3 months of expenses ({targetAmount}).",
+        "button": "Create goal",
+        "goalName": "Savings cushion"
+      },
+      "CREATE_BUDGET": {
+        "text": "Create a monthly budget to keep your spending in check.",
+        "button": "Create budget"
+      },
+      "NEGATIVE_MONTHS": {
+        "text": "You ended {count} of the last 3 months in the negative.",
+        "button": "Go to reports"
+      },
+      "TRACK_MORE": {
+        "text": "You entered transactions on {activeDays} days last month; regular entries keep your score accurate.",
+        "button": "Add transaction"
+      }
+    }
+  },
+  "spendingChange": {
+    "cardTitle": "What changed this month?",
+    "details": "Details",
+    "periodSelect": "Period",
+    "compareSelect": "Comparison",
+    "thisPeriod": "this period",
+    "compare": {
+      "previousPeriod": "vs. last month",
+      "samePeriodLastYear": "vs. same month last year",
+      "threeMonthAverage": "vs. 3-month average"
+    },
+    "averageHint": "If you don't have records for all of the last 3 months, the average will be low.",
+    "threeMonthAverageShort": "3-month avg.",
+    "context": {
+      "partial": {
+        "previousPeriod": "{current}, compared with the same days last month",
+        "samePeriodLastYear": "{current}, compared with the same days last year",
+        "threeMonthAverage": "{current}, compared with the average of the same days over the last 3 months"
+      },
+      "full": {
+        "previousPeriod": "{current}, compared with {comparison}",
+        "samePeriodLastYear": "{current}, compared with {comparison}",
+        "threeMonthAverage": "{current}, compared with the 3-month average"
+      }
+    },
+    "headline": {
+      "more": "You spent {amount} more",
+      "less": "You spent {amount} less",
+      "same": "You spent the same amount",
+      "empty": "There is no spending to compare in these periods.",
+      "noPrevious": "You have no spending in the comparison period; you spent {amount} in this period."
+    },
+    "chartTitle": "Where the difference comes from",
+    "listTitle": "By label",
+    "otherLabels": "{n} other labels",
+    "multiLabel": "Multi-label transactions",
+    "multiLabelShort": "Adjustment for transactions with several labels",
+    "multiLabelInfo": "Some of your transactions have more than one label. They appear in full under each label, so the label differences don't add up exactly to the total difference. This row closes that gap.",
+    "deleted": "(deleted)",
+    "badge": {
+      "new": "New",
+      "gone": "None this period"
+    },
+    "showDrivers": "Show largest expenses",
+    "driversTitle": "Largest expenses",
+    "income": "Income",
+    "net": "Net",
+    "unchanged": "no change",
+    "partialNetHint": "Income is usually entered at the start of the month, so a mid-month net comparison can be misleading.",
+    "unlabeled": "{n} unlabeled expense is not included in this analysis. | {n} unlabeled expenses are not included in this analysis.",
+    "labelThem": "Label them",
+    "loadError": "Couldn't load the spending comparison.",
+    "retry": "Try again",
+    "card": {
+      "more": {
+        "previousPeriod": "You spent {amount} more than the same days last month",
+        "samePeriodLastYear": "You spent {amount} more than the same days last year",
+        "threeMonthAverage": "You spent {amount} more than your 3-month average"
+      },
+      "less": {
+        "previousPeriod": "You spent {amount} less than the same days last month",
+        "samePeriodLastYear": "You spent {amount} less than the same days last year",
+        "threeMonthAverage": "You spent {amount} less than your 3-month average"
+      },
+      "same": {
+        "previousPeriod": "You spent the same as the same days last month",
+        "samePeriodLastYear": "You spent the same as the same days last year",
+        "threeMonthAverage": "You spent the same as your 3-month average"
+      },
+      "noPrevious": "No spending on the same days last month; you've spent {amount} this month.",
+      "topIncrease": "Biggest increase:"
+    }
+  },
+  "reportsPage": {
+    "tabs": {
+      "overview": "Overview",
+      "change": "What changed?"
     }
   }
 }

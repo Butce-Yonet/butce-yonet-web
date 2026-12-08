@@ -16,6 +16,9 @@ import Budgets from '@/pages/budgets/index.vue';
 import BudgetDetail from '@/pages/budgets/detail.vue';
 import Calendar from '@/pages/calendar/index.vue';
 import Profile from '@/pages/profile/index.vue';
+import Wrapped from '@/pages/wrapped/index.vue';
+import FinancialHealth from '@/pages/financial-health/index.vue';
+import WrappedShared from '@/pages/wrapped/shared.vue';
 import Callback from '@/pages/auth/callback.vue';
 import Error401 from '@/pages/error/error401.vue';
 import Error404 from '@/pages/error/error404.vue';
@@ -35,7 +38,16 @@ const routes = [
       { path: '/budgets', name: 'budgets', component: Budgets, meta: { title: 'menu.budgets' } },
       { path: '/budgets/:id(\\d+)', name: 'budget-detail', component: BudgetDetail, meta: { title: 'menu.budgets' } },
       { path: '/profile', name: 'profile', component: Profile, meta: { title: 'menu.profile' } },
+      { path: '/wrapped/:year(\\d{4})', name: 'wrapped', component: Wrapped, meta: { title: 'wrapped.menuTitle' } },
+      { path: '/financial-health', name: 'financial-health', component: FinancialHealth, meta: { title: 'menu.financialHealth' } },
     ]
+  },
+  // Paylaşılan yıllık özet: oturum gerektirmez (token 22 karakter base64url, yıl rotasıyla çakışmaz).
+  {
+    path: '/wrapped/:token([A-Za-z0-9_-]{22})',
+    name: 'wrapped-shared',
+    component: WrappedShared,
+    meta: { public: true }
   },
   {
     path: '/auth/callback',
@@ -67,8 +79,10 @@ const whiteList = [
 ]
 
 router.beforeEach(async (to, from, next) => {
-  if (!whiteList.includes(to.path)) {
+  if (!whiteList.includes(to.path) && !to.meta?.public) {
     if (!authService.isAuthenticated()) {
+      // Deep link (ör. bildirimden /wrapped/2026): girişten sonra aynı sayfaya dönülür.
+      if (to.fullPath !== '/') authService.setPostLoginRedirect(to.fullPath);
       authService.redirectToLogin();
       return;
     }
@@ -110,6 +124,7 @@ router.beforeEach(async (to, from, next) => {
 
 
 router.afterEach((to) => {
+  if (to.meta?.public) return; // Public sayfa başlığını kendisi belirler.
   const key = to.meta?.title;
   const appName = 'Bütçe Yönet';
   document.title = key ? `${i18n.global.t(key)} · ${appName}` : appName;

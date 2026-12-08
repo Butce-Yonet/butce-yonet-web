@@ -167,13 +167,14 @@ import { formatMoney, formatDayHeading, txTone, txIcon, txSign, toStartOfDayISO,
 import { confirmDelete } from '@/utils/confirm';
 
 // Filters passed in the URL (e.g. "View transactions" on a budget):
-// ?type=1&currencyId=1&labelIds=12,13&start=2026-11-01&end=2026-11-30
+// ?type=1&currencyId=1&labelIds=12,13&start=2026-11-01&end=2026-11-30&unlabeled=1
 function filtersFromQuery(query = {}) {
   const f = defaultFilters();
   const num = (v) => (v !== undefined && v !== '' && /^\d+$/.test(String(v)) ? Number(v) : null);
   if (num(query.type) !== null && [0, 1, 2].includes(num(query.type))) f.transactionType = num(query.type);
   if (num(query.currencyId) !== null) f.currencyId = num(query.currencyId);
   if (query.labelIds) f.labelIds = String(query.labelIds).split(',').map(num).filter((v) => v !== null);
+  if (query.unlabeled === '1' || query.unlabeled === 'true') f.onlyUnlabeled = true;
   const start = moment(query.start, 'YYYY-MM-DD', true);
   const end = moment(query.end, 'YYYY-MM-DD', true);
   if (start.isValid() && end.isValid() && !end.isBefore(start)) {
@@ -191,6 +192,7 @@ function defaultFilters() {
     amount: '',
     transactionDate: getDefaultDateRange(),
     labelIds: [],
+    onlyUnlabeled: false,
   };
 }
 
@@ -249,6 +251,7 @@ export default {
         const names = f.labelIds.map((id) => all.find((l) => l.id === id)?.name).filter(Boolean);
         chips.push({ key: 'labels', text: names.join(', '), clear: () => { f.labelIds = []; } });
       }
+      if (f.onlyUnlabeled) chips.push({ key: 'unlabeled', text: this.$t('transactionList.filters.onlyUnlabeled'), clear: () => { f.onlyUnlabeled = false; } });
       if (f.description) chips.push({ key: 'desc', text: `${this.$t('transactionList.table.headers.description')}: ${f.description}`, clear: () => { f.description = ''; } });
       if (f.amount !== '' && f.amount !== null) chips.push({ key: 'amount', text: `${this.$t('transactionList.table.headers.amount')}: ${f.amount}`, clear: () => { f.amount = ''; } });
       return chips;
@@ -325,6 +328,7 @@ export default {
         CurrencyId: f.currencyId ?? null,
         TransactionType: f.transactionType,
         LabelIds: f.labelIds.length ? f.labelIds : [],
+        OnlyUnlabeled: f.onlyUnlabeled || null,
       };
       try {
         const response = await transactionService.getAllTransactions(params);

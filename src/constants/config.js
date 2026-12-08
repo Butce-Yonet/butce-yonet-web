@@ -27,3 +27,7 @@ export const firebaseConfig = {
 
 // Firebase Cloud Messaging web push certificate (Firebase Console > Project settings > Cloud Messaging)
 export const firebaseVapidKey = process.env.VUE_APP_FIREBASE_VAPID_KEY;
+
+// Wrapped (yıllık özet) iç testi: doluysa bu yılın özeti Ocak beklenmeden menüde/banner'da açılır.
+// Backend'de Wrapped:ForceYear ile aynı yıl olmalı. Prod'da boş bırakılır.
+export const wrappedForceYear = Number(process.env.VUE_APP_WRAPPED_FORCE_YEAR) || null;

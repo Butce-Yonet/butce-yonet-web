@@ -9,7 +9,10 @@
     </div>
 
     <div class="stack">
+      <wrapped-banner />
       <period-summary-report :range="range" />
+      <financial-health-card />
+      <spending-change-card />
 
       <div class="grid grid-main-side">
         <!-- Recent transactions -->
@@ -200,6 +203,9 @@ import EmptyState from '@/components/ui/EmptyState.vue';
 import LabelChips from '@/components/ui/LabelChips.vue';
 import PeriodSummaryReport from '@/components/reports/periodSummaryReport.vue';
 import BudgetSummary from '@/components/budget/budgetSummary.vue';
+import WrappedBanner from '@/components/wrapped/WrappedBanner.vue';
+import FinancialHealthCard from '@/components/financialHealth/FinancialHealthCard.vue';
+import SpendingChangeCard from '@/components/reports/spendingChange/SpendingChangeCard.vue';
 import budgetService from '@/services/budget.service';
 import transactionService from '@/services/transaction.service';
 import reportService from '@/services/report.service';
@@ -214,7 +220,7 @@ import { CHART_PALETTE, OTHER_COLOR, themeColors, baseTooltip } from '@/utils/ch
 
 export default {
   name: 'DashboardPage',
-  components: { PeriodPicker, EmptyState, LabelChips, PeriodSummaryReport, BudgetSummary },
+  components: { PeriodPicker, EmptyState, LabelChips, PeriodSummaryReport, BudgetSummary, WrappedBanner, FinancialHealthCard, SpendingChangeCard },
   data() {
     return {
       range: getDefaultDateRange(),

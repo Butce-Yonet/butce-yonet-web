@@ -34,6 +34,10 @@
           <vue-feather type="bell" size="16"></vue-feather>
           <span class="menu-text">{{ $t('profile.tabs.notifications') }}</span>
         </router-link>
+        <router-link v-if="wrappedYear" :to="`/wrapped/${wrappedYear}?source=menu`" class="menu-item" @click="close">
+          <vue-feather type="gift" size="16"></vue-feather>
+          <span class="menu-text">{{ $t('wrapped.menuItem', { year: wrappedYear }) }}</span>
+        </router-link>
 
         <div class="menu-sep"></div>
 
@@ -49,6 +53,7 @@
 <script>
 import authService from '@/services/auth.service';
 import { initials } from '@/utils/format';
+import { wrappedYear } from '@/utils/wrapped';
 
 export default {
   name: 'UserMenu',
@@ -62,6 +67,10 @@ export default {
     };
   },
   computed: {
+    // "2026 özetim": 1 Ocak 2027'den itibaren kalıcı menü girişi.
+    wrappedYear() {
+      return wrappedYear();
+    },
     user() {
       return this.$store.getters['user/getCurrentUser'] || {};
     },

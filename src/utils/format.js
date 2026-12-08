@@ -10,7 +10,7 @@ function currentLocale() {
     return (typeof l === 'string' ? l : l?.value) || 'tr';
 }
 
-function intlLocale() {
+export function intlLocale() {
     return currentLocale() === 'tr' ? 'tr-TR' : 'en-US';
 }
 

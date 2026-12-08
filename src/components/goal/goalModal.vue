@@ -171,7 +171,14 @@ export default {
           labels: (d.labels || []).map((l) => l.id),
         };
       } else {
-        this.form = { ...emptyForm(), currencyId: defaultCurrencyId(this.$store.getters['dashboard/getCurrencies']) };
+        // Oluşturma modunda data ön doldurma için kullanılabilir (ör. finansal sağlık "birikim yastığı" önerisi).
+        const prefill = this.data || {};
+        this.form = {
+          ...emptyForm(),
+          currencyId: prefill.currencyId ?? defaultCurrencyId(this.$store.getters['dashboard/getCurrencies']),
+          ...(prefill.name ? { name: prefill.name } : {}),
+          ...(prefill.targetAmount ? { targetAmount: prefill.targetAmount } : {}),
+        };
       }
     },
     showError(field) {

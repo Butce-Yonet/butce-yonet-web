@@ -8,6 +8,9 @@ const httpClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  // ASP.NET dizileri tekrarlanan anahtarla bağlar (LabelIds=1&LabelIds=2). axios varsayılanı
+  // "LabelIds[]=1" gönderdiği için API listeyi boş alıyordu.
+  paramsSerializer: { indexes: null },
 });
 
 let isRefreshing = false;
