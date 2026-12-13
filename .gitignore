@@ -28,3 +28,6 @@ yarn-error.log
 .env.staging
 .env.production
 !.env.example
+
+# macOS
+.DS_Store
